@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cafe Nadora — Bhopal's premium café in Gulmohar Colony. Known for artisan hazelnut coffee, handcrafted pasta, sizzlers & custom cakes. Open daily 12 PM – 10:30 PM." />
+  <meta name="keywords" content="cafe bhopal, best cafe bhopal, gulmohar colony cafe, hazelnut coffee bhopal, custom cakes bhopal, cafe nadora, sahayog vihar cafe" />
+  <meta property="og:title" content="Cafe Nadora | Premium Café · Gulmohar Colony · Bhopal" />
+  <meta property="og:description" content="Artisan coffee, handcrafted pasta, sizzlers & custom cakes in Bhopal. Open daily 12–10:30 PM." />
+  <title>Cafe Nadora | Premium Café · Gulmohar Colony · Bhopal</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream:     '#FAF6F0',
+            parchment: '#F2E8D9',
+            espresso:  '#2C1810',
+            espmid:    '#5C3422',
+            coffee:    '#8B5E3C',
+            gold:      '#C9973A',
+            goldlt:    '#E8C870',
+            mist:      '#E8DDD1',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans:  ['Inter', 'system-ui', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Announcement strip */
+    #announce { transition: transform 0.35s ease; }
+    .announce-hidden { transform: translateY(-100%); }
+
+    /* Navbar */
+    #navbar { transition: top 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease; }
+    .nav-solid {
+      background-color: rgba(44, 24, 16, 0.96) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 2px 28px rgba(0,0,0,0.32);
+    }
+
+    /* Hero overlay */
+    .hero-grad {
+      background: linear-gradient(158deg, rgba(26,15,8,0.82) 0%, rgba(44,24,16,0.48) 50%, rgba(26,15,8,0.87) 100%);
+    }
+
+    /* Ornamental divider */
+    .orn { display: flex; align-items: center; gap: 1rem; }
+    .orn::before, .orn::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,151,58,0.45), transparent);
+    }
+
+    /* Card hover lift */
+    .card-lift { transition: transform 0.28s ease, box-shadow 0.28s ease; }
+    .card-lift:hover { transform: translateY(-6px); box-shadow: 0 24px 52px rgba(44,24,16,0.14); }
+
+    /* Image hover zoom */
+    .img-zoom { overflow: hidden; }
+    .img-zoom img { transition: transform 0.55s ease; }
+    .img-zoom:hover img { transform: scale(1.06); }
+
+    /* Hero animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fu0 { animation: fadeUp 0.72s 0.05s ease both; }
+    .fu1 { animation: fadeUp 0.72s 0.22s ease both; }
+    .fu2 { animation: fadeUp 0.72s 0.40s ease both; }
+    .fu3 { animation: fadeUp 0.72s 0.58s ease both; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fu0,.fu1,.fu2,.fu3 { animation: none; opacity: 1; }
+    }
+
+    /* Scroll reveal (JS-driven) */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Review card hover */
+    .review-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .review-card:hover {
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(201,151,58,0.35);
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-cream text-espresso antialiased">
+
+  <!-- ══════════════════════════════════════════════
+       ANNOUNCEMENT STRIP (fixed, hides on scroll)
+  ══════════════════════════════════════════════ -->
+  <div id="announce" class="fixed top-0 inset-x-0 z-[70] bg-espresso text-center py-2 px-4">
+    <p class="font-sans text-gold text-[0.65rem] tracking-[0.28em] uppercase leading-none">
+      <i class="fa-solid fa-clock mr-1.5"></i>Open Daily 12:00 PM – 10:30 PM
+      &nbsp;·&nbsp;
+      <a href="tel:+919001007094" class="underline decoration-gold/35 hover:decoration-gold transition-colors">+91 90010 07094</a>
+      &nbsp;·&nbsp;
+      <i class="fa-solid fa-motorcycle mr-1 text-[10px]"></i>Available on Swiggy
+    </p>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════════════════ -->
+  <nav id="navbar" class="fixed inset-x-0 z-50 py-4 px-6 bg-transparent">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-full bg-gold group-hover:bg-goldlt flex items-center justify-center flex-shrink-0 transition-colors duration-300">
+          <i class="fa-solid fa-mug-hot text-espresso text-sm"></i>
+        </div>
+        <span class="font-serif text-xl font-bold text-white tracking-wide leading-none">Cafe <span class="text-gold">Nadora</span></span>
+      </a>
+
+      <!-- Desktop Links -->
+      <ul class="hidden md:flex items-center gap-7">
+        <li><a href="#about"   class="font-sans text-white/75 hover:text-gold text-sm tracking-wide transition-colors">Our Story</a></li>
+        <li><a href="#menu"    class="font-sans text-white/75 hover:text-gold text-sm tracking-wide transition-colors">Menu</a></li>
+        <li><a href="#reviews" class="font-sans text-white/75 hover:text-gold text-sm tracking-wide transition-colors">Reviews</a></li>
+        <li><a href="#contact" class="font-sans text-white/75 hover:text-gold text-sm tracking-wide transition-colors">Find Us</a></li>
+        <li>
+          <a href="tel:+919001007094"
+             class="inline-flex items-center gap-2 bg-gold hover:bg-goldlt text-espresso font-sans font-semibold text-sm px-5 py-2.5 rounded-full transition-colors duration-300">
+            <i class="fa-solid fa-phone text-xs"></i>Call Now
+          </a>
+        </li>
+      </ul>
+
+      <!-- Hamburger -->
+      <button id="ham-btn" aria-label="Toggle menu" class="md:hidden text-white w-9 h-9 flex items-center justify-center">
+        <i id="ham-icon" class="fa-solid fa-bars text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Mobile dropdown -->
+    <div id="mob-menu" class="hidden md:hidden mt-2 pb-5 pt-3 px-2 border-t border-white/10 space-y-3">
+      <a href="#about"   onclick="closeMob()" class="block font-sans text-white/80 hover:text-gold py-1.5 text-base transition-colors">Our Story</a>
+      <a href="#menu"    onclick="closeMob()" class="block font-sans text-white/80 hover:text-gold py-1.5 text-base transition-colors">Menu</a>
+      <a href="#reviews" onclick="closeMob()" class="block font-sans text-white/80 hover:text-gold py-1.5 text-base transition-colors">Reviews</a>
+      <a href="#contact" onclick="closeMob()" class="block font-sans text-white/80 hover:text-gold py-1.5 text-base transition-colors">Find Us</a>
+      <a href="tel:+919001007094" class="inline-flex items-center gap-2 bg-gold text-espresso font-semibold text-sm px-5 py-2.5 rounded-full mt-1 transition-colors hover:bg-goldlt">
+        <i class="fa-solid fa-phone text-xs"></i>+91 90010 07094
+      </a>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════
+       HERO SECTION
+  ══════════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1600&q=80"
+      alt="Cafe Nadora interiors — warm, cozy seating in Gulmohar Colony, Bhopal"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+      loading="eager"
+    />
+    <div class="absolute inset-0 hero-grad"></div>
+
+    <div class="relative z-10 text-center px-6 max-w-4xl mx-auto pt-32 pb-20">
+      <p class="fu0 font-sans text-gold text-[0.63rem] tracking-[0.48em] uppercase mb-5">
+        <i class="fa-solid fa-location-dot mr-2"></i>Gulmohar Colony &nbsp;·&nbsp; Bhopal, MP
+      </p>
+
+      <h1 class="fu1 font-serif text-white leading-[1.08] mb-7">
+        <span class="block text-[2.75rem] sm:text-[3.75rem] md:text-[5rem] lg:text-[5.75rem] font-bold">Where Every Sip</span>
+        <span class="block text-[2.75rem] sm:text-[3.75rem] md:text-[5rem] lg:text-[5.75rem] font-bold italic text-gold">Tells a Story.</span>
+      </h1>
+
+      <p class="fu2 font-sans text-white/72 text-lg md:text-xl max-w-2xl mx-auto mb-10 font-light leading-relaxed">
+        Bhopal's most inviting café — velvety hazelnut coffees, sun-kissed pastas, crackling sizzlers, and cakes that deserve their own occasion. Come as you are. Stay as long as you like.
+      </p>
+
+      <div class="fu3 flex flex-col sm:flex-row gap-4 justify-center mb-16">
+        <a href="#menu"
+           class="inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-goldlt text-espresso font-sans font-bold px-9 py-4 rounded-full text-base transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+          <i class="fa-solid fa-book-open text-sm"></i>Explore Menu
+        </a>
+        <a href="tel:+919001007094"
+           class="inline-flex items-center justify-center gap-2.5 border-2 border-white/45 hover:border-gold text-white hover:text-gold font-sans font-semibold px-9 py-4 rounded-full text-base transition-all duration-300 hover:-translate-y-0.5">
+          <i class="fa-solid fa-phone text-sm"></i>Call Now
+        </a>
+      </div>
+
+      <!-- Trust bar -->
+      <div class="fu3 border-t border-white/12 pt-9 grid grid-cols-2 md:grid-cols-4 gap-5 max-w-2xl mx-auto">
+        <div class="text-center">
+          <p class="font-serif text-gold text-3xl font-bold leading-none">4.4<i class="fa-solid fa-star text-xl ml-0.5 align-middle"></i></p>
+          <p class="font-sans text-white/45 text-[0.62rem] tracking-widest uppercase mt-1.5">Google Rating</p>
+        </div>
+        <div class="text-center">
+          <p class="font-serif text-gold text-3xl font-bold leading-none">50+</p>
+          <p class="font-sans text-white/45 text-[0.62rem] tracking-widest uppercase mt-1.5">Menu Items</p>
+        </div>
+        <div class="text-center">
+          <p class="font-serif text-gold text-3xl font-bold leading-none">3+</p>
+          <p class="font-sans text-white/45 text-[0.62rem] tracking-widest uppercase mt-1.5">Years in Bhopal</p>
+        </div>
+        <div class="text-center">
+          <p class="font-serif text-gold text-2xl font-bold leading-snug">Daily</p>
+          <p class="font-sans text-white/45 text-[0.62rem] tracking-widest uppercase mt-1.5">12 PM – 10:30 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <a href="#about" aria-label="Scroll down" class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <i class="fa-solid fa-chevron-down text-white/35 text-xl"></i>
+    </a>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       ABOUT US
+  ══════════════════════════════════════════════ -->
+  <section id="about" class="bg-cream py-20 md:py-28 overflow-hidden">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+        <!-- Text -->
+        <div class="reveal">
+          <p class="font-sans text-coffee text-[0.63rem] tracking-[0.38em] uppercase mb-4">Our Story</p>
+          <h2 class="font-serif text-[2.25rem] md:text-[2.85rem] lg:text-5xl font-bold text-espresso leading-[1.12] mb-6">
+            A Café Born<br />from Bhopal's<br /><em class="text-coffee">Unhurried Heart</em>
+          </h2>
+          <p class="font-sans text-espmid/85 text-base leading-relaxed mb-5">
+            Tucked into the leafy quiet of Gulmohar Colony, Cafe Nadora was built on one conviction: a great meal shared with the right people is the richest luxury there is. We set up our first table in Sahayog Vihar not because it was convenient — but because it is one of Bhopal's most beautifully unhurried neighbourhoods, the kind of place where you linger without guilt.
+          </p>
+          <p class="font-sans text-espmid/85 text-base leading-relaxed mb-9">
+            From our signature hazelnut cold brews to wood-fired paninis, fresh-rolled pastas, and cakes we handcraft to order — every item on our menu is a personal invitation. We believe premium doesn't have to mean pretentious. Pull up a chair. You're home.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <div class="flex items-center gap-2.5 bg-parchment px-4 py-2.5 rounded-xl">
+              <i class="fa-solid fa-leaf text-coffee text-sm"></i>
+              <span class="font-sans text-espresso text-sm font-medium">Fresh Ingredients Daily</span>
+            </div>
+            <div class="flex items-center gap-2.5 bg-parchment px-4 py-2.5 rounded-xl">
+              <i class="fa-solid fa-heart text-coffee text-sm"></i>
+              <span class="font-sans text-espresso text-sm font-medium">Made with Love</span>
+            </div>
+            <div class="flex items-center gap-2.5 bg-parchment px-4 py-2.5 rounded-xl">
+              <i class="fa-solid fa-star text-coffee text-sm"></i>
+              <span class="font-sans text-espresso text-sm font-medium">4.4 ★ on Google</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Image -->
+        <div class="relative reveal" style="transition-delay:0.15s">
+          <div class="img-zoom rounded-3xl shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=800&q=80"
+              alt="Cozy interiors at Cafe Nadora, Gulmohar Colony Bhopal"
+              class="w-full h-[440px] md:h-[520px] object-cover rounded-3xl"
+              loading="lazy"
+            />
+          </div>
+          <!-- Floating badge -->
+          <div class="absolute -bottom-5 -left-4 bg-espresso text-white px-5 py-4 rounded-2xl shadow-xl z-10">
+            <p class="font-serif text-gold text-2xl font-bold leading-none">3+</p>
+            <p class="font-sans text-white/60 text-xs mt-0.5 whitespace-nowrap">Years Serving Bhopal</p>
+          </div>
+          <!-- Decorative rings -->
+          <div class="absolute -top-5 -right-5 w-28 h-28 rounded-full border-[3px] border-gold/22 pointer-events-none"></div>
+          <div class="absolute -top-2 -right-2 w-14 h-14 rounded-full border-[2px] border-coffee/18 pointer-events-none"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Ornamental divider -->
+  <div class="bg-cream pb-4">
+    <div class="orn max-w-[220px] mx-auto py-2 px-4">
+      <i class="fa-solid fa-mug-saucer text-gold text-xs flex-shrink-0"></i>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════
+       SIGNATURE MENU
+  ══════════════════════════════════════════════ -->
+  <section id="menu" class="bg-parchment py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <!-- Header -->
+      <div class="text-center max-w-xl mx-auto mb-14 reveal">
+        <p class="font-sans text-coffee text-[0.63rem] tracking-[0.38em] uppercase mb-4">Signature Menu</p>
+        <h2 class="font-serif text-[2.25rem] md:text-[2.85rem] lg:text-5xl font-bold text-espresso leading-[1.12] mb-4">
+          Crafted with <em class="text-coffee">Passion,</em><br />Served with Pride
+        </h2>
+        <p class="font-sans text-espmid/75 text-base leading-relaxed">
+          A multicuisine menu that covers every craving — from your quiet first coffee of the afternoon to a show-stopping custom centrepiece cake.
+        </p>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="grid md:grid-cols-3 gap-7">
+
+        <!-- Card 1: Coffee & Beverages -->
+        <article class="card-lift bg-cream rounded-3xl overflow-hidden shadow-md flex flex-col reveal">
+          <div class="img-zoom relative overflow-hidden h-56 flex-shrink-0">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80"
+                 alt="Artisan hazelnut latte at Cafe Nadora"
+                 class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/55 to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-gold text-espresso font-sans text-[0.6rem] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Fan Favourite</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(44,24,16,0.07)">
+                <i class="fa-solid fa-mug-hot text-coffee"></i>
+              </div>
+              <h3 class="font-serif text-[1.15rem] font-bold text-espresso leading-tight">Artisan Coffee &amp; Beverages</h3>
+            </div>
+            <p class="font-sans text-espmid/78 text-sm leading-relaxed mb-5 flex-1">
+              Our Hazelnut Latte is Bhopal legend — a velvety double shot kissed with house-made hazelnut syrup and silky microfoam. Alongside it: bold cold brews, seasonal frappes, refreshing mocktails, and premium teas for when coffee isn't the mood.
+            </p>
+            <ul class="space-y-2 border-t border-mist pt-4">
+              <li class="flex items-center justify-between text-sm font-sans text-espresso/80">
+                <span class="flex items-center gap-2"><i class="fa-solid fa-circle text-gold text-[5px]"></i>Hazelnut Latte</span>
+                <span class="font-sans text-gold text-xs font-semibold">Signature</span>
+              </li>
+              <li class="flex items-center gap-2 text-sm font-sans text-espresso/80"><i class="fa-solid fa-circle text-gold text-[5px]"></i>Dark Chocolate Cold Brew</li>
+              <li class="flex items-center gap-2 text-sm font-sans text-espresso/80"><i class="fa-solid fa-circle text-gold text-[5px]"></i>Seasonal Frappes &amp; Coolers</li>
+              <li class="flex items-center gap-2 text-sm font-sans text-espresso/80"><i class="fa-solid fa-circle text-gold text-[5px]"></i>Premium Herbal &amp; Masala Teas</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 2: Multicuisine -->
+        <article class="card-lift bg-cream rounded-3xl overflow-hidden shadow-md flex flex-col reveal" style="transition-delay:0.12s">
+          <div class="img-zoom relative overflow-hidden h-56 flex-shrink-0">
+            <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600&q=80"
+                 alt="Fresh pasta at Cafe Nadora Bhopal"
+                 class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/55 to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-espmid text-white font-sans text-[0.6rem] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Must Try</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(44,24,16,0.07)">
+                <i class="fa-solid fa-utensils text-coffee"></i>
+              </div>
+              <h3 class="font-serif text-[1.15rem] font-bold text-espresso leading-tight">Multicuisine Delights</h3>
+            </div>
+            <p class="font-sans text-espmid/78 text-sm leading-relaxed mb-5 flex-1">
+              Slow-simmered Arrabiata or creamy Alfredo — our pastas are cooked to order with hand-picked sauces and fresh herbs. Pair with a golden toasted panini, or let our legendary sizzlers arrive still dancing in butter.
+            </p>
+            <ul class="space-y-2 border-t border-mist pt-4">
+              <li class="flex items-center gap-2 text-sm font-sans text-espresso/80"><i class="fa-solid fa-circle text-gold text-[5px]"></i>Pasta Arrabiata &amp; Alfredo</li>
+              <li class="flex items-center gap-2 text-sm font-sans text-espresso/80"><i class="fa-solid fa-circle text-gold text-[5px]"></i>Grilled Cheese &amp; Pesto Paninis</li>
+              <li class="flex items-center gap-2 text-sm font-sans text-espresso/80"><i class="fa-solid fa-circle text-gold text-[5px]"></i>Butter Sizzlers · Veg &amp; Non-Veg</li>
+              <li class="flex items-center gap-2 text-sm font-sans text-espresso/80"><i class="fa-solid fa-circle text-gold text-[5px]"></i>Loaded Burgers &amp; Signature Wraps</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 3: Cakes & Bakery -->
+        <article class="card-lift bg-cream rounded-3xl overflow-hidden shadow-md flex flex-col reveal" style="transition-delay:0.24s">
+          <div class="img-zoom relative overflow-hidden h-56 flex-shrink-0">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80"
+                 alt="Custom celebration cakes at Cafe Nadora"
+                 class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/55 to-transparent"></div>
+            <span class="absolute top-4 left-4 bg-gold text-espresso font-sans text-[0.6rem] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Custom Orders</span>
+          </div>
+          <div class="p-6 flex flex-col flex-1">
+            <div class="flex items-center gap-3 mb-3">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background:rgba(44,24,16,0.07)">
+                <i class="fa-solid fa-cake-candles text-coffee"></i>
+              </div>
+              <h3 class="font-serif text-[1.15rem] font-bold text-espresso leading-tight">Custom Bakery &amp; Cakes</h3>
+            </div>
+            <p class="font-sans text-espmid/78 text-sm leading-relaxed mb-5 flex-1">
+              Every celebration deserves a showstopper. Our pastry team crafts bespoke cakes for birthdays, anniversaries, and everything in between — from minimalist elegance to full-on fondant fantasies. Daily fresh croissants and brownies always available.
+            </p>
+            <ul class="space-y-2 border-t border-mist pt-4">
+              <li class="flex items-center gap-2 text-sm font-sans text-espresso/80"><i class="fa-solid fa-circle text-gold text-[5px]"></i>Bespoke Celebration Cakes</li>
+              <li class="flex items-center gap-2 text-sm font-sans text-espresso/80"><i class="fa-solid fa-circle text-gold text-[5px]"></i>Belgian Chocolate Brownies</li>
+              <li class="flex items-center gap-2 text-sm font-sans text-espresso/80"><i class="fa-solid fa-circle text-gold text-[5px]"></i>Fresh Croissants &amp; Muffins</li>
+              <li class="flex items-center gap-2 text-sm font-sans text-espresso/80"><i class="fa-solid fa-circle text-gold text-[5px]"></i>Cheesecakes &amp; Mousse Tarts</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Swiggy CTA -->
+      <div class="mt-14 text-center reveal">
+        <p class="font-sans text-espmid/65 text-sm mb-5">Can't make it in? We've got you covered.</p>
+        <a href="https://www.swiggy.com" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-3 text-white font-sans font-semibold px-9 py-4 rounded-full text-base transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
+           style="background:#FC8019;">
+          <i class="fa-solid fa-motorcycle"></i>Order on Swiggy
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       SOCIAL PROOF / REVIEWS
+  ══════════════════════════════════════════════ -->
+  <section id="reviews" class="bg-espresso py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <!-- Header -->
+      <div class="text-center max-w-xl mx-auto mb-14 reveal">
+        <p class="font-sans text-gold text-[0.63rem] tracking-[0.38em] uppercase mb-4">What Bhopal Says</p>
+        <h2 class="font-serif text-[2.25rem] md:text-[2.85rem] lg:text-5xl font-bold text-white leading-[1.12] mb-5">
+          Loved by Every<br /><em class="text-gold">Table We've Served</em>
+        </h2>
+        <div class="flex justify-center items-center gap-2">
+          <div class="flex gap-0.5">
+            <i class="fa-solid fa-star text-gold text-base"></i>
+            <i class="fa-solid fa-star text-gold text-base"></i>
+            <i class="fa-solid fa-star text-gold text-base"></i>
+            <i class="fa-solid fa-star text-gold text-base"></i>
+            <i class="fa-solid fa-star-half-stroke text-gold text-base"></i>
+          </div>
+          <span class="font-serif text-white text-xl font-bold ml-1.5">4.4</span>
+          <span class="font-sans text-white/40 text-sm ml-0.5">on Google Reviews</span>
+        </div>
+      </div>
+
+      <!-- Review Cards -->
+      <div class="grid md:grid-cols-3 gap-6">
+
+        <!-- R1 -->
+        <div class="review-card rounded-2xl p-6 flex flex-col reveal">
+          <div class="flex gap-0.5 mb-4">
+            <i class="fa-solid fa-star text-gold text-sm"></i><i class="fa-solid fa-star text-gold text-sm"></i><i class="fa-solid fa-star text-gold text-sm"></i><i class="fa-solid fa-star text-gold text-sm"></i><i class="fa-solid fa-star text-gold text-sm"></i>
+          </div>
+          <p class="font-sans text-white/75 text-sm leading-relaxed flex-1 mb-6">
+            "Cafe Nadora is Bhopal's best-kept secret. The hazelnut latte is something else — I've tried coffees all over the city and this one lives rent-free in my head. The ambiance is warm and cosy without trying too hard. Absolutely perfect for catching up with friends or just working alone with a great cup."
+          </p>
+          <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+            <div class="w-10 h-10 rounded-full bg-gold flex items-center justify-center font-serif font-bold text-espresso text-base flex-shrink-0">P</div>
+            <div>
+              <p class="font-sans text-white font-semibold text-sm">Priya Sharma</p>
+              <p class="font-sans text-white/38 text-xs mt-0.5">Gulmohar Colony · Google Review</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- R2 -->
+        <div class="review-card rounded-2xl p-6 flex flex-col reveal" style="transition-delay:0.12s">
+          <div class="flex gap-0.5 mb-4">
+            <i class="fa-solid fa-star text-gold text-sm"></i><i class="fa-solid fa-star text-gold text-sm"></i><i class="fa-solid fa-star text-gold text-sm"></i><i class="fa-solid fa-star text-gold text-sm"></i><i class="fa-solid fa-star text-gold text-sm"></i>
+          </div>
+          <p class="font-sans text-white/75 text-sm leading-relaxed flex-1 mb-6">
+            "Ordered the sizzler and honestly didn't expect it to look or taste that good at this price point. Great value for money — the quality is genuinely restaurant-grade. Staff were so warm and patient with our entire group. Got a custom cake for my wife's birthday and they nailed every detail. We'll be back, definitely."
+          </p>
+          <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+            <div class="w-10 h-10 rounded-full bg-coffee flex items-center justify-center font-serif font-bold text-white text-base flex-shrink-0">R</div>
+            <div>
+              <p class="font-sans text-white font-semibold text-sm">Rahul Verma</p>
+              <p class="font-sans text-white/38 text-xs mt-0.5">Arera Colony · Google Review</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- R3 -->
+        <div class="review-card rounded-2xl p-6 flex flex-col reveal" style="transition-delay:0.24s">
+          <div class="flex gap-0.5 mb-4">
+            <i class="fa-solid fa-star text-gold text-sm"></i><i class="fa-solid fa-star text-gold text-sm"></i><i class="fa-solid fa-star text-gold text-sm"></i><i class="fa-solid fa-star text-gold text-sm"></i><i class="fa-solid fa-star-half-stroke text-gold text-sm"></i>
+          </div>
+          <p class="font-sans text-white/75 text-sm leading-relaxed flex-1 mb-6">
+            "Stumbled onto Cafe Nadora while driving through Sahayog Vihar and it's now my go-to spot in Bhopal. The pasta is light and fresh — not the heavy tinned-sauce version you get elsewhere. The interiors have this genuinely warm, photogenic vibe without being pretentious. They're also on Swiggy, which is a huge plus for me."
+          </p>
+          <div class="flex items-center gap-3 pt-4 border-t border-white/10">
+            <div class="w-10 h-10 rounded-full bg-espmid flex items-center justify-center font-serif font-bold text-white text-base flex-shrink-0">A</div>
+            <div>
+              <p class="font-sans text-white font-semibold text-sm">Ananya Tiwari</p>
+              <p class="font-sans text-white/38 text-xs mt-0.5">Sahayog Vihar · Google Review</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- See all CTA -->
+      <div class="text-center mt-11 reveal">
+        <a href="https://www.google.com/maps/search/Cafe+Nadora+Bhopal" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 border border-gold/38 hover:border-gold text-gold hover:text-goldlt font-sans text-sm font-medium px-7 py-3.5 rounded-full transition-colors duration-300">
+          <i class="fa-brands fa-google text-sm"></i>Read All Reviews on Google
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       AMBIANCE GALLERY STRIP
+  ══════════════════════════════════════════════ -->
+  <section class="bg-cream py-16 md:py-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-10 reveal">
+        <p class="font-sans text-coffee text-[0.63rem] tracking-[0.38em] uppercase mb-3">The Nadora Vibe</p>
+        <h3 class="font-serif text-3xl md:text-4xl font-bold text-espresso">
+          Come for the Coffee. Stay for the Feeling.
+        </h3>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <div class="img-zoom rounded-2xl overflow-hidden aspect-square reveal">
+          <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=500&q=80"
+               alt="Warm cafe ambiance" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="img-zoom rounded-2xl overflow-hidden aspect-square reveal" style="transition-delay:0.1s">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80"
+               alt="Latte art coffee" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="img-zoom rounded-2xl overflow-hidden aspect-square reveal" style="transition-delay:0.2s">
+          <img src="https://images.unsplash.com/photo-1481931098730-318b6f776db0?w=500&q=80"
+               alt="Fresh pastries and desserts" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+        <div class="img-zoom rounded-2xl overflow-hidden aspect-square reveal" style="transition-delay:0.3s">
+          <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=500&q=80"
+               alt="Food served at Cafe Nadora" class="w-full h-full object-cover" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════
+       CONTACT & FOOTER
+  ══════════════════════════════════════════════ -->
+  <footer id="contact" class="bg-espresso text-white pt-20 pb-8">
+    <div class="max-w-6xl mx-auto px-6">
+
+      <!-- Top grid -->
+      <div class="grid md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+
+        <!-- Brand + Swiggy -->
+        <div class="reveal">
+          <a href="#hero" class="flex items-center gap-2.5 mb-5 group">
+            <div class="w-10 h-10 rounded-full bg-gold group-hover:bg-goldlt flex items-center justify-center flex-shrink-0 transition-colors">
+              <i class="fa-solid fa-mug-hot text-espresso text-sm"></i>
+            </div>
+            <span class="font-serif text-2xl font-bold text-white">Cafe <span class="text-gold">Nadora</span></span>
+          </a>
+          <p class="font-sans text-white/52 text-sm leading-relaxed mb-6 max-w-[240px]">
+            Premium café in the heart of Gulmohar Colony — where every dish, sip, and slice is crafted to feel like home.
+          </p>
+          <a href="https://www.swiggy.com" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2.5 text-white font-sans font-semibold text-sm px-5 py-3 rounded-full transition-all duration-300 hover:-translate-y-0.5 shadow-lg"
+             style="background:#FC8019;">
+            <i class="fa-solid fa-motorcycle"></i>Order on Swiggy
+          </a>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="reveal" style="transition-delay:0.12s">
+          <h4 class="font-serif text-gold text-lg font-bold mb-5">Reach Us</h4>
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <div class="mt-0.5 w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,0.07)">
+                <i class="fa-solid fa-location-dot text-gold text-sm"></i>
+              </div>
+              <address class="font-sans text-white/62 text-sm not-italic leading-relaxed">
+                Plot 131, Sahayog Vihar,<br />
+                Gulmohar Colony, Bhopal,<br />
+                Madhya Pradesh 462039
+              </address>
+            </li>
+            <li class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,0.07)">
+                <i class="fa-solid fa-phone text-gold text-sm"></i>
+              </div>
+              <a href="tel:+919001007094" class="font-sans text-white/62 hover:text-gold text-sm transition-colors">+91 90010 07094</a>
+            </li>
+            <li class="flex items-start gap-3">
+              <div class="mt-0.5 w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0" style="background:rgba(255,255,255,0.07)">
+                <i class="fa-solid fa-clock text-gold text-sm"></i>
+              </div>
+              <div>
+                <p class="font-sans text-white/42 text-[0.62rem] uppercase tracking-widest mb-1">Opening Hours</p>
+                <p class="font-sans text-white text-sm font-semibold">Monday – Sunday</p>
+                <p class="font-sans text-white/65 text-sm">12:00 PM – 10:30 PM</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Map -->
+        <div class="reveal" style="transition-delay:0.24s">
+          <h4 class="font-serif text-gold text-lg font-bold mb-5">Find Us</h4>
+          <div class="rounded-2xl overflow-hidden border border-white/10">
+            <iframe
+              src="https://maps.google.com/maps?q=Gulmohar+Colony+Bhopal+Madhya+Pradesh+462039&output=embed&z=15"
+              width="100%" height="200"
+              style="border:0; display:block; filter:invert(92%) hue-rotate(180deg) saturate(0.38) brightness(0.88);"
+              allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Cafe Nadora on Google Maps">
+            </iframe>
+          </div>
+          <a href="https://maps.google.com/?q=Plot+131,Sahayog+Vihar,Gulmohar+Colony,Bhopal,Madhya+Pradesh+462039"
+             target="_blank" rel="noopener noreferrer"
+             class="mt-3 inline-flex items-center gap-2 font-sans text-gold hover:text-goldlt text-sm transition-colors">
+            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>Get Directions in Google Maps
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="font-sans text-white/30 text-xs text-center sm:text-left">
+          © 2025 Cafe Nadora, Bhopal. All rights reserved.
+        </p>
+        <p class="font-sans text-white/30 text-xs text-center sm:text-right">
+          Website crafted by
+          <a href="https://webloomddm.com" target="_blank" rel="noopener noreferrer"
+             class="text-gold/55 hover:text-gold transition-colors ml-1">Webloom DDM</a>
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════════════ -->
+  <script>
+    /* ─── Announce strip + Nav scroll behaviour ─────────────────── */
+    const announce = document.getElementById('announce');
+    const navbar   = document.getElementById('navbar');
+    let announceH  = announce.offsetHeight;
+
+    // Set initial nav position below announce strip
+    navbar.style.top = announceH + 'px';
+
+    window.addEventListener('resize', () => {
+      announceH = announce.offsetHeight;
+      if (window.scrollY <= 70) navbar.style.top = announceH + 'px';
+    });
+
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 70) {
+        announce.classList.add('announce-hidden');
+        navbar.style.top = '0px';
+        navbar.classList.add('nav-solid');
+      } else {
+        announce.classList.remove('announce-hidden');
+        navbar.style.top = announceH + 'px';
+        navbar.classList.remove('nav-solid');
+      }
+    }, { passive: true });
+
+    /* ─── Mobile menu ────────────────────────────────────────────── */
+    const hamBtn  = document.getElementById('ham-btn');
+    const hamIcon = document.getElementById('ham-icon');
+    const mobMenu = document.getElementById('mob-menu');
+
+    hamBtn.addEventListener('click', () => {
+      const isOpen = !mobMenu.classList.contains('hidden');
+      mobMenu.classList.toggle('hidden');
+      hamIcon.className = isOpen ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+    });
+
+    function closeMob() {
+      mobMenu.classList.add('hidden');
+      hamIcon.className = 'fa-solid fa-bars text-xl';
+    }
+
+    /* ─── Scroll reveal (IntersectionObserver) ───────────────────── */
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => revealObs.observe(el));
+  </script>
+
+</body>
+</html>
